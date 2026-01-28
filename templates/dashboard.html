@@ -1,0 +1,262 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - AI Budgeting & Shopping Advisor{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4 py-5">
+    <!-- Welcome Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="welcome-header animate-fade-in">
+                <div>
+                    <h1 class="display-4 fw-bold text-white mb-2">Welcome back, {{ username }}! 👋</h1>
+                    <p class="text-light-gray fs-5">Here's your financial overview</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-outline-light btn-icon">
+                        <i class="fas fa-bell"></i>
+                    </button>
+                    <a href="{{ url_for('expenses') }}" class="btn btn-gradient">
+                        <i class="fas fa-plus me-2"></i>Add Expense
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="stat-card glass-card animate-slide-up" style="animation-delay: 0.1s">
+                <div class="stat-icon stat-icon-primary">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <div class="stat-content">
+                    <p class="stat-label">Total Expenses</p>
+                    <h2 class="stat-value">₹{{ "%.2f"|format(analytics.total) }}</h2>
+                    <div class="stat-badge badge-success">
+                        <i class="fas fa-arrow-down me-1"></i>12% from last month
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card glass-card animate-slide-up" style="animation-delay: 0.2s">
+                <div class="stat-icon stat-icon-warning">
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+                <div class="stat-content">
+                    <p class="stat-label">Top Category</p>
+                    <h2 class="stat-value">{{ analytics.top_category or 'N/A' }}</h2>
+                    <div class="stat-badge badge-info">
+                        ₹{{ "%.2f"|format(analytics.top_amount) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card glass-card animate-slide-up" style="animation-delay: 0.3s">
+                <div class="stat-icon stat-icon-success">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <div class="stat-content">
+                    <p class="stat-label">AI Score</p>
+                    <h2 class="stat-value">{{ analytics.count }} Entries</h2>
+                    <div class="stat-badge badge-primary">
+                        <i class="fas fa-star me-1"></i>Excellent
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts and Insights -->
+    <div class="row g-4 mb-4">
+        {% if analytics.count > 0 %}
+        <!-- Spending Chart -->
+        <div class="col-lg-8">
+            <div class="glass-card animate-slide-up" style="animation-delay: 0.4s">
+                <div class="card-header-custom">
+                    <h3 class="card-title">
+                        <i class="fas fa-chart-line me-2"></i>Spending Overview
+                    </h3>
+                    <div class="card-actions">
+                        <button class="btn btn-sm btn-glass">This Month</button>
+                    </div>
+                </div>
+                <div class="card-body-custom">
+                    <canvas id="spendingChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category Breakdown -->
+        <div class="col-lg-4">
+            <div class="glass-card animate-slide-up" style="animation-delay: 0.5s">
+                <div class="card-header-custom">
+                    <h3 class="card-title">
+                        <i class="fas fa-tags me-2"></i>Categories
+                    </h3>
+                </div>
+                <div class="card-body-custom">
+                    <canvas id="categoryChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <!-- Empty State -->
+        <div class="col-12">
+            <div class="glass-card animate-slide-up text-center py-5" style="animation-delay: 0.4s">
+                <i class="fas fa-chart-line" style="font-size: 4rem; color: rgba(139, 92, 246, 0.5); margin-bottom: 1.5rem;"></i>
+                <h3 class="text-white mb-3">Start Tracking Your Expenses</h3>
+                <p class="text-light-gray mb-4">Add your first expense to see beautiful charts and insights!</p>
+                <a href="{{ url_for('expenses') }}" class="btn btn-gradient btn-lg">
+                    <i class="fas fa-plus me-2"></i>Add Your First Expense
+                </a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- AI Insights -->
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="insight-card glass-card animate-slide-up" style="animation-delay: 0.6s">
+                <div class="insight-icon insight-icon-success">
+                    <i class="fas fa-piggy-bank"></i>
+                </div>
+                <h4 class="insight-title">Savings Tip</h4>
+                <p class="insight-text">{{ insights.savings_tip }}</p>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="insight-card glass-card animate-slide-up" style="animation-delay: 0.7s">
+                <div class="insight-icon insight-icon-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h4 class="insight-title">Alert</h4>
+                <p class="insight-text">{{ insights.warning if insights.warning else 'All good! Your spending is balanced.' }}</p>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="insight-card glass-card animate-slide-up" style="animation-delay: 0.8s">
+                <div class="insight-icon insight-icon-info">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h4 class="insight-title">Smart Advice</h4>
+                <p class="insight-text">{{ insights.advice }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% if analytics.count > 0 %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+    // Spending Overview Chart
+    const spendingCtx = document.getElementById('spendingChart').getContext('2d');
+    new Chart(spendingCtx, {
+        type: 'line',
+        data: {
+            labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+            datasets: [{
+                label: 'Spending',
+                data: [3000, 4500, 3200, 5000],
+                borderColor: 'rgba(139, 92, 246, 1)',
+                backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                borderWidth: 3,
+                tension: 0.4,
+                fill: true,
+                pointRadius: 6,
+                pointHoverRadius: 8,
+                pointBackgroundColor: 'rgba(139, 92, 246, 1)',
+                pointBorderColor: '#fff',
+                pointBorderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        color: 'rgba(255, 255, 255, 0.05)'
+                    },
+                    ticks: {
+                        color: 'rgba(255, 255, 255, 0.7)',
+                        callback: function(value) {
+                            return '₹' + value;
+                        }
+                    }
+                },
+                x: {
+                    grid: {
+                        color: 'rgba(255, 255, 255, 0.05)'
+                    },
+                    ticks: {
+                        color: 'rgba(255, 255, 255, 0.7)'
+                    }
+                }
+            }
+        }
+    });
+
+    // Category Chart
+    const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+    const categoryData = {{ analytics.by_category|tojson|safe }};
+    
+    // Check if there's data, if not use empty object
+    const hasData = Object.keys(categoryData).length > 0;
+    
+    new Chart(categoryCtx, {
+        type: 'doughnut',
+        data: {
+            labels: hasData ? Object.keys(categoryData) : ['No Data'],
+            datasets: [{
+                data: hasData ? Object.values(categoryData) : [1],
+                backgroundColor: hasData ? [
+                    'rgba(139, 92, 246, 0.8)',
+                    'rgba(236, 72, 153, 0.8)',
+                    'rgba(59, 130, 246, 0.8)',
+                    'rgba(16, 185, 129, 0.8)',
+                    'rgba(245, 158, 11, 0.8)',
+                    'rgba(239, 68, 68, 0.8)',
+                    'rgba(99, 102, 241, 0.8)',
+                    'rgba(168, 85, 247, 0.8)'
+                ] : ['rgba(148, 163, 184, 0.3)'],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        color: 'rgba(255, 255, 255, 0.8)',
+                        padding: 15,
+                        font: {
+                            size: 12,
+                            family: "'Outfit', sans-serif"
+                        }
+                    }
+                }
+            }
+        }
+    });
+</script>
+{% endif %}
+{% endblock %}

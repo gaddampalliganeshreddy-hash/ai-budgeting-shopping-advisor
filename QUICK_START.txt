@@ -1,0 +1,141 @@
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║       🚀 AI BUDGETING ADVISOR - QUICK START GUIDE           ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+
+📦 INSTALLATION (5 MINUTES)
+══════════════════════════════════════════════════════════════
+
+1️⃣  Open Terminal/CMD in project folder
+
+2️⃣  Install dependencies:
+    pip install -r requirements.txt
+
+3️⃣  Initialize database:
+    python database.py
+
+4️⃣  Run application:
+    python run.py
+    OR
+    python app.py
+
+5️⃣  Open browser:
+    http://localhost:5000
+
+
+🎯 FIRST TIME USE
+══════════════════════════════════════════════════════════════
+
+→ Create Account (Sign Up page)
+→ Login with email & password
+→ Explore Dashboard
+→ Add Expenses
+→ Try AI Shopping Chat
+
+
+💡 QUICK COMMANDS
+══════════════════════════════════════════════════════════════
+
+Windows:
+--------
+cd path\to\ai-budgeting-advisor
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+python database.py
+python run.py
+
+Mac/Linux:
+----------
+cd path/to/ai-budgeting-advisor
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+python database.py
+python run.py
+
+
+🔧 TROUBLESHOOTING
+══════════════════════════════════════════════════════════════
+
+Problem: Python not found
+Fix: Install from python.org
+
+Problem: Module not found
+Fix: pip install -r requirements.txt
+
+Problem: Port in use
+Fix: Change port in app.py (line: app.run(..., port=5001))
+
+Problem: Database error
+Fix: python database.py
+
+
+📁 KEY FILES
+══════════════════════════════════════════════════════════════
+
+app.py           → Main application
+database.py      → Database setup
+run.py           → Quick launcher
+templates/       → HTML pages
+static/css/      → Styles
+static/js/       → JavaScript
+
+
+✨ FEATURES AT A GLANCE
+══════════════════════════════════════════════════════════════
+
+✓ Secure Authentication
+✓ Expense Tracking (₹ Rupees)
+✓ AI Financial Insights
+✓ Shopping Chatbot
+✓ Charts & Analytics
+✓ Dark/Light Mode
+✓ Mobile Responsive
+✓ Glassmorphism UI
+
+
+🎨 SAMPLE USAGE
+══════════════════════════════════════════════════════════════
+
+Add Expense:
+  Title: "Lunch"
+  Category: Food
+  Amount: 500
+  Date: Today
+
+AI Chat:
+  Type: "headphones"
+  Type: "kitchen items"
+  Type: "sports"
+
+
+⚡ QUICK TIPS
+══════════════════════════════════════════════════════════════
+
+• Add 5+ expenses for best analytics
+• Try dark mode (user menu)
+• Use AI chat for shopping
+• All data stored locally
+• Each user has private data
+
+
+🛑 STOP SERVER
+══════════════════════════════════════════════════════════════
+
+Press: Ctrl + C
+
+
+📚 FULL DOCUMENTATION
+══════════════════════════════════════════════════════════════
+
+See: README.md
+See: INSTALLATION_GUIDE.txt
+
+
+════════════════════════════════════════════════════════════════
+
+🎉 Ready to go! Visit http://localhost:5000
+
+════════════════════════════════════════════════════════════════
